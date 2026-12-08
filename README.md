@@ -1,0 +1,136 @@
+# nvim-dualai
+
+A [LazyVim](https://github.com/LazyVim/LazyVim)-based Neovim config with a **Dual AI panel**: [Claude Code](https://claude.com/claude-code) and [agy (Antigravity)](https://antigravity.google) side by side as tabs on the right, plus a Catppuccin Mocha look with a transparent background.
+
+![Screenshot](assets/screenshot.png)
+
+## Features
+
+- **Dual AI panel**: Claude and agy share one right-side split, one visible at a time. Switch with `Alt-t` or by clicking the tab bar; both keep running in the background.
+- **Send to both**: send the current context or a visual selection to Claude and agy with one key.
+- **Claude diffs in the editor**: through [claudecode.nvim](https://github.com/coder/claudecode.nvim), Claude's edits open as diffs you accept or reject (run `/ide` inside Claude to connect).
+- **Review AI changes**: [diffview.nvim](https://github.com/sindrets/diffview.nvim) for side-by-side diffs of uncommitted changes and file history; inline Git highlighting and blame via gitsigns.
+- **UI**: Catppuccin Mocha (transparent), rounded borders everywhere, custom lualine, bufferline, dashboard and which-key group for AI keys.
+
+## Requirements
+
+Required:
+
+- Neovim **0.11.2+**
+- `git`, `curl`, a C compiler and the [`tree-sitter` CLI](https://github.com/tree-sitter/tree-sitter/tree/master/crates/cli) (used by nvim-treesitter to build parsers)
+- A [Nerd Font](https://www.nerdfonts.com/) set as your terminal font
+- A terminal that supports a transparent or dark background (the theme draws no background of its own)
+
+Optional:
+
+- [`claude`](https://claude.com/claude-code) and/or [`agy`](https://antigravity.google) on your `PATH`. Without them the config works normally; opening a missing tool in the AI panel shows an error naming it.
+- `rg`, `fd`, `fzf`, `lazygit` (LazyVim pickers and Git UI)
+
+Check everything with `:checkhealth lazyvim` after the first start.
+
+## Install
+
+### Try it without touching your config (recommended)
+
+Neovim's `NVIM_APPNAME` keeps this config, its plugins and its state in separate directories:
+
+```sh
+git clone https://github.com/matuteemo/nvim-dualai.git ~/.config/nvim-dualai
+NVIM_APPNAME=nvim-dualai nvim
+```
+
+Plugins install on first start. Add an alias to keep using it:
+
+```sh
+alias nvd='NVIM_APPNAME=nvim-dualai nvim'
+```
+
+### Replace your current config
+
+Back up your config and data first:
+
+```sh
+mv ~/.config/nvim ~/.config/nvim.bak
+mv ~/.local/share/nvim ~/.local/share/nvim.bak
+mv ~/.local/state/nvim ~/.local/state/nvim.bak
+mv ~/.cache/nvim ~/.cache/nvim.bak
+
+git clone https://github.com/matuteemo/nvim-dualai.git ~/.config/nvim
+nvim
+```
+
+### Pinned plugin versions
+
+`lazy-lock.json` records the plugin commits this config is tested with. To install exactly those, run `:Lazy restore`.
+
+The AI panel relies on internals of [sidekick.nvim](https://github.com/folke/sidekick.nvim). If it breaks after `:Lazy update`, run `:Lazy restore` to go back to the pinned versions, and please open an issue.
+
+## Uninstall
+
+For the `NVIM_APPNAME` install:
+
+```sh
+rm -rf ~/.config/nvim-dualai ~/.local/share/nvim-dualai ~/.local/state/nvim-dualai ~/.cache/nvim-dualai
+```
+
+For a replaced config, remove the same paths without the `-dualai` suffix and move your `.bak` directories back.
+
+## Keymaps
+
+Only the keys this config adds or changes. Everything else is [LazyVim's defaults](https://lazyvim.github.io/keymaps) plus the [sidekick extra](https://www.lazyvim.org/extras/ai/sidekick)'s keys. `<leader>` is `Space`.
+
+### AI panel
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>ab` | n | Open/close the AI panel (Claude + agy) |
+| `<leader>at` | n | Switch Claude <-> agy |
+| `Alt-t` | n, t (in panel) | Switch Claude <-> agy |
+| `Alt-r` | n, t (in panel) | Redraw the AI panel |
+| `<leader>ac` | n | Toggle Claude |
+| `<leader>ag` | n | Toggle agy |
+| `<leader>aC` | n, x | Send context/selection to Claude |
+| `<leader>aG` | n, x | Send context/selection to agy |
+| `<leader>aB` | n, x | Send context/selection to both |
+| `<leader>aq` | n | Close CLI session |
+| `<leader>aa` | n | Claude: accept diff |
+| `<leader>ad` | n | Claude: reject diff |
+| `a` | dashboard | Open the AI panel |
+
+### Windows
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `Alt-h` | n, t | Go to the window on the left |
+| `Alt-l` | n, t | Go to the window on the right |
+
+### Git
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>gv` | n | Diffview: uncommitted changes (toggle) |
+| `<leader>gV` | n | Diffview: current file history |
+| `<leader>gH` | n | Diffview: repo history |
+| `<leader>uv` | n | Toggle Git change highlighting |
+
+## Layout
+
+```
+init.lua                 entry point
+lua/config/lazy.lua      lazy.nvim + LazyVim bootstrap
+lua/config/options.lua   editor options
+lua/config/keymaps.lua   extra keymaps
+lua/config/ai_dual.lua   Dual AI panel logic (tabs, switching, send to both)
+lua/plugins/ai.lua       sidekick.nvim + claudecode.nvim setup and AI keymaps
+lua/plugins/diff.lua     diffview.nvim
+lua/plugins/ui.lua       theme and UI plugins
+openspec/                planned and past changes (see CONTRIBUTING.md)
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[Apache-2.0](LICENSE)
