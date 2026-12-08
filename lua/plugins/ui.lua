@@ -192,6 +192,44 @@ return {
       opts.notifier = vim.tbl_deep_extend("force", opts.notifier or {}, {
         style = "compact",
       })
+      opts.lazygit = vim.tbl_deep_extend("force", opts.lazygit or {}, {
+        theme = {
+          activeBorderColor = { fg = "FloatTitle", bold = true },
+          inactiveBorderColor = { fg = "WinSeparator" },
+          selectedLineBgColor = { bg = "PmenuSel" },
+          optionsTextColor = { fg = "FloatBorder" },
+          unstagedChangesColor = { fg = "DiagnosticError" },
+          defaultFgColor = { fg = "Normal" },
+        },
+        config = {
+          os = { editPreset = "nvim-remote" },
+          gui = {
+            border = "rounded",
+            nerdFontsVersion = "3",
+            showBranchCommitHash = true,
+            showRandomTip = false,
+          },
+          git = {
+            log = {
+              showGraph = "always",
+            },
+          },
+        },
+      })
+      opts.styles = vim.tbl_deep_extend("force", opts.styles or {}, {
+        lazygit = {
+          width = 0.9,
+          height = 0.9,
+          border = "rounded",
+          title = " 󰊢 Git (Lazygit) ",
+          title_pos = "center",
+          backdrop = 60,
+          keys = {
+            -- Pass Esc directly to Lazygit so repeated Esc dismisses popups instead of entering terminal-normal mode.
+            term_normal = false,
+          },
+        },
+      })
       opts.dashboard = opts.dashboard or {}
       opts.dashboard.preset = opts.dashboard.preset or {}
       opts.dashboard.preset.header = table.concat({

@@ -67,3 +67,19 @@ end, { desc = "Terminal (Root Dir)" })
 vim.keymap.set("n", "<leader>fT", function()
   Snacks.terminal(nil, { win = term_win })
 end, { desc = "Terminal (cwd)" })
+
+-- Keep LazyVim's Lazygit keys always bound so missing binaries report a clear error instead of silent no-ops.
+local function open_lazygit(opts)
+  if vim.fn.executable("lazygit") ~= 1 then
+    vim.notify("lazygit is not installed or not on PATH", vim.log.levels.ERROR, { title = "Git" })
+    return
+  end
+  Snacks.lazygit(opts)
+end
+
+vim.keymap.set("n", "<leader>gg", function()
+  open_lazygit({ cwd = LazyVim.root.git() })
+end, { desc = "Lazygit (Root Dir)" })
+vim.keymap.set("n", "<leader>gG", function()
+  open_lazygit()
+end, { desc = "Lazygit (cwd)" })

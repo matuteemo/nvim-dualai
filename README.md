@@ -9,7 +9,7 @@ A [LazyVim](https://github.com/LazyVim/LazyVim)-based Neovim config with a **Dua
 - **Dual AI panel**: Claude and agy share one right-side split, one visible at a time. Switch with `Alt-t` or by clicking the tab bar; both keep running in the background.
 - **Send to both**: send the current context or a visual selection to Claude and agy with one key.
 - **Claude diffs in the editor**: through [claudecode.nvim](https://github.com/coder/claudecode.nvim), Claude's edits open as diffs you accept or reject (run `/ide` inside Claude to connect).
-- **Review AI changes**: [diffview.nvim](https://github.com/sindrets/diffview.nvim) for side-by-side diffs of uncommitted changes and file history; inline Git highlighting and blame via gitsigns.
+- **Git command center & diffs**: floating [lazygit](https://github.com/jesseduffield/lazygit) overlay via `snacks.nvim` (Catppuccin Mocha rounded theme, always-visible commit graph, direct `Esc` handling, edit in Neovim), [diffview.nvim](https://github.com/sindrets/diffview.nvim) for side-by-side diffs and file history, and inline Git highlighting and blame via gitsigns.
 - **File explorer**: VS Code-style left sidebar via [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) with `Files | Buffers | Git` tabs, visible dotfiles/gitignored files, `Ctrl-b` toggle, and auto-open on new file creation.
 - **UI**: Catppuccin Mocha (transparent), rounded borders everywhere, custom lualine, bufferline, dashboard and which-key group for AI keys.
 
@@ -137,8 +137,12 @@ On layouts where `/` needs Shift (Spanish, Latin American, German...), `Ctrl-/` 
 
 ### Git
 
+Lazygit opens as a centered floating window (~90% x 90%) with Catppuccin Mocha rounded styling, an always-visible commit graph, branch commit hashes, and `Esc` passed straight to Lazygit. Without `lazygit` on `PATH`, `<leader>gg` / `<leader>gG` report an error naming it instead of failing silently.
+
 | Key | Mode | Action |
 | --- | --- | --- |
+| `<leader>gg` | n | Lazygit (Root Dir) |
+| `<leader>gG` | n | Lazygit (cwd) |
 | `<leader>gv` | n | Diffview: uncommitted changes (toggle) |
 | `<leader>gV` | n | Diffview: current file history |
 | `<leader>gH` | n | Diffview: repo history |
