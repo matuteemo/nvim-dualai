@@ -23,6 +23,7 @@ return {
         blink_cmp = { style = "bordered" },
         diffview = true,
         gitsigns = true,
+        neotree = true,
         noice = true,
         snacks = {
           enabled = true,
@@ -202,6 +203,11 @@ return {
         "   ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
       }, "\n")
       opts.dashboard.preset.keys = opts.dashboard.preset.keys or {}
+      for _, k in ipairs(opts.dashboard.preset.keys) do
+        if k.key == "n" then
+          k.action = "<leader>fn" -- same name prompt as the keymap
+        end
+      end
       table.insert(opts.dashboard.preset.keys, 1, {
         icon = " ",
         key = "a",

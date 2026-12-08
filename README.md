@@ -10,6 +10,7 @@ A [LazyVim](https://github.com/LazyVim/LazyVim)-based Neovim config with a **Dua
 - **Send to both**: send the current context or a visual selection to Claude and agy with one key.
 - **Claude diffs in the editor**: through [claudecode.nvim](https://github.com/coder/claudecode.nvim), Claude's edits open as diffs you accept or reject (run `/ide` inside Claude to connect).
 - **Review AI changes**: [diffview.nvim](https://github.com/sindrets/diffview.nvim) for side-by-side diffs of uncommitted changes and file history; inline Git highlighting and blame via gitsigns.
+- **File explorer**: VS Code-style left sidebar via [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) with `Files | Buffers | Git` tabs, visible dotfiles/gitignored files, `Ctrl-b` toggle, and auto-open on new file creation.
 - **UI**: Catppuccin Mocha (transparent), rounded borders everywhere, custom lualine, bufferline, dashboard and which-key group for AI keys.
 
 ## Requirements
@@ -97,6 +98,22 @@ Only the keys this config adds or changes. Everything else is [LazyVim's default
 | `<leader>ad` | n | Claude: reject diff |
 | `a` | dashboard | Open the AI panel |
 
+### File explorer
+
+VS Code-style sidebar via [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim). Opening Neovim on a directory (`nvim .`) opens the sidebar automatically; launching `nvim` with no arguments keeps the dashboard.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `Ctrl-b` | n | Toggle the file explorer in the project root |
+| `<leader>e` | n | Toggle the file explorer in the project root |
+| `<leader>E` | n | Toggle the file explorer in the current working directory |
+| `<leader>fn` | n | Create a new file (creates missing parent folders automatically) |
+| `a` | neo-tree | Create a new file (supports nested paths like `src/main.py`) and open it |
+| `A` | neo-tree | Create a new folder |
+| `r` / `d` / `c` / `m` | neo-tree | Rename, delete, copy, or move files and folders |
+
+`Ctrl-b` is mapped only in normal mode so terminal/CLI cursor movement is unaffected. If you run Neovim inside `tmux` with its default `Ctrl-b` prefix, use `<leader>e` instead.
+
 ### Windows
 
 | Key | Mode | Action |
@@ -106,7 +123,7 @@ Only the keys this config adds or changes. Everything else is [LazyVim's default
 
 ### Terminal
 
-LazyVim's terminal keys, changed to open a small floating box at the bottom that never covers or resizes the AI panel. Hiding it keeps the shell running.
+LazyVim's terminal keys, changed to open a small floating box at the bottom that never covers or resizes the file explorer or AI panel. Hiding it keeps the shell running.
 
 | Key | Mode | Action |
 | --- | --- | --- |
@@ -137,6 +154,7 @@ lua/config/keymaps.lua   extra keymaps
 lua/config/ai_dual.lua   Dual AI panel logic (tabs, switching, send to both)
 lua/plugins/ai.lua       sidekick.nvim + claudecode.nvim setup and AI keymaps
 lua/plugins/diff.lua     diffview.nvim
+lua/plugins/explorer.lua neo-tree.nvim sidebar setup and <C-b> toggle
 lua/plugins/ui.lua       theme and UI plugins
 openspec/                planned and past changes (see CONTRIBUTING.md)
 ```

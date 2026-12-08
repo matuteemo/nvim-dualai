@@ -224,13 +224,17 @@ vim.api.nvim_create_autocmd("WinClosed", {
     if vim.api.nvim_win_get_config(closing).relative ~= "" then
       return
     end
+    if vim.bo[vim.api.nvim_win_get_buf(closing)].filetype == "neo-tree" then
+      return
+    end
     local has_ai = false
     for _, w in ipairs(vim.api.nvim_tabpage_list_wins(vim.api.nvim_win_get_tabpage(closing))) do
       if w ~= closing and vim.api.nvim_win_get_config(w).relative == "" then
-        if not vim.w[w].sidekick_cli then
+        if vim.w[w].sidekick_cli then
+          has_ai = true
+        elseif vim.bo[vim.api.nvim_win_get_buf(w)].filetype ~= "neo-tree" then
           return -- another editor window remains: nothing to do
         end
-        has_ai = true
       end
     end
     if not has_ai then
