@@ -104,6 +104,20 @@ Only the keys this config adds or changes. Everything else is [LazyVim's default
 | `Alt-h` | n, t | Go to the window on the left |
 | `Alt-l` | n, t | Go to the window on the right |
 
+### Terminal
+
+LazyVim's terminal keys, changed to open a small floating box at the bottom that never covers or resizes the AI panel. Hiding it keeps the shell running.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `Ctrl-/` | n, t | Open/focus the terminal in the project root; hide it when focused |
+| `<leader>ft` | n | Toggle the terminal in the project root |
+| `<leader>fT` | n | Toggle the terminal in the current working directory |
+| `Esc Esc`, then `q` | t | Hide the terminal |
+| `exit` | shell | End the shell and close the box |
+
+On layouts where `/` needs Shift (Spanish, Latin American, German...), `Ctrl-/` arrives as a plain `/` and starts a search. Press `Ctrl-7` instead: most terminals send it as `Ctrl-_`, which is mapped to the same action.
+
 ### Git
 
 | Key | Mode | Action |
