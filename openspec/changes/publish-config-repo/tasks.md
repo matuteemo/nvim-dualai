@@ -32,7 +32,7 @@
 - [x] 5.2 Clone the repo to `~/.config/nvim-dualai`, run `NVIM_APPNAME=nvim-dualai nvim`, and verify plugins install under `~/.local/share/nvim-dualai` and `~/.config/nvim` is unchanged (spec `config-install`: isolated install)
 - [x] 5.3 In that clone, run `:Lazy restore` and verify `:Lazy` reports plugins at the `lazy-lock.json` commits
 - [x] 5.4 Start the clone with `PATH` stripped of `claude` and `agy` and open a file; verify no error appears (spec `config-install`: works without the AI CLIs)
-- [ ] 5.5 Create the first commit and verify `git log` shows it with the attribution trailer
+- [x] 5.5 Create the first commit and verify `git log` shows it with the attribution trailer
 
 ## Workflow follow-up
 
