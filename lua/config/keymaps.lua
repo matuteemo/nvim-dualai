@@ -83,3 +83,81 @@ end, { desc = "Lazygit (Root Dir)" })
 vim.keymap.set("n", "<leader>gG", function()
   open_lazygit()
 end, { desc = "Lazygit (cwd)" })
+
+-- Repos come from Lazygit's own recent list, so any repo opened once in Lazygit shows up here.
+local function recent_repos()
+  local path = (vim.env.XDG_STATE_HOME or vim.fn.expand("~/.local/state")) .. "/lazygit/state.yml"
+  local repos, in_list = {}, false
+  for _, line in ipairs(vim.fn.filereadable(path) == 1 and vim.fn.readfile(path) or {}) do
+    if line:match("^recentrepos:") then
+      in_list = true
+    elseif in_list then
+      local repo = line:match("^%s+%-%s+(.+)$")
+      if not repo then
+        break
+      end
+      if vim.fn.isdirectory(repo) == 1 then
+        table.insert(repos, repo)
+      end
+    end
+  end
+  return repos
+end
+
+-- Ahead/behind compare against the last fetch; nothing is fetched here.
+local function repo_status(repo)
+  local out = vim.fn.systemlist({ "git", "-C", repo, "status", "--porcelain=v2", "--branch" })
+  if vim.v.shell_error ~= 0 then
+    return nil
+  end
+  local s = { branch = "?", changes = 0, ahead = 0, behind = 0 }
+  for _, l in ipairs(out) do
+    if l:match("^# branch%.head ") then
+      s.branch = l:sub(15)
+    elseif l:match("^# branch%.ab ") then
+      local a, b = l:match("%+(%d+) %-(%d+)")
+      s.ahead, s.behind = tonumber(a), tonumber(b)
+    elseif not l:match("^#") then
+      s.changes = s.changes + 1
+    end
+  end
+  return s
+end
+
+vim.keymap.set("n", "<leader>gr", function()
+  local items = {}
+  for _, repo in ipairs(recent_repos()) do
+    local s = repo_status(repo)
+    if s then
+      local flags = {}
+      if s.changes > 0 then
+        table.insert(flags, "●" .. s.changes)
+      end
+      if s.ahead > 0 then
+        table.insert(flags, "↑" .. s.ahead)
+      end
+      if s.behind > 0 then
+        table.insert(flags, "↓" .. s.behind)
+      end
+      table.insert(items, { text = repo, repo = repo, branch = s.branch, flags = table.concat(flags, " ") })
+    end
+  end
+  Snacks.picker({
+    title = "Git Repos",
+    items = items,
+    layout = { preset = "select" },
+    format = function(item)
+      return {
+        { vim.fn.fnamemodify(item.repo, ":~"), "Directory" },
+        { "  " .. item.branch, "Special" },
+        { "  " .. item.flags, "DiagnosticWarn" },
+      }
+    end,
+    confirm = function(picker, item)
+      picker:close()
+      if item then
+        open_lazygit({ cwd = item.repo })
+      end
+    end,
+  })
+end, { desc = "Lazygit (pick repo)" })
