@@ -161,3 +161,17 @@ vim.keymap.set("n", "<leader>gr", function()
     end,
   })
 end, { desc = "Lazygit (pick repo)" })
+
+-- Move the editor|AI border, whichever window has focus. Alt in the terminal, so Ctrl-Left/Right still jump words in the AI CLIs.
+local function move_ai_border(delta)
+  for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.w[w].sidekick_cli and vim.api.nvim_win_get_config(w).relative == "" then
+      return vim.api.nvim_win_set_width(w, vim.api.nvim_win_get_width(w) + delta)
+    end
+  end
+  vim.cmd("vertical resize " .. (delta > 0 and "-2" or "+2"))
+end
+vim.keymap.set("n", "<C-Left>", function() move_ai_border(4) end, { desc = "AI panel wider" })
+vim.keymap.set("n", "<C-Right>", function() move_ai_border(-4) end, { desc = "AI panel narrower" })
+vim.keymap.set("t", "<A-Left>", function() move_ai_border(4) end, { desc = "AI panel wider" })
+vim.keymap.set("t", "<A-Right>", function() move_ai_border(-4) end, { desc = "AI panel narrower" })

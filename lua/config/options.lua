@@ -13,3 +13,6 @@ vim.opt.fillchars:append({
   diff = "╱", -- diagonal hatching in diffs
   fold = " ",
 })
+
+-- LazyVim disables wrap globally; keep long lines visible in every buffer.
+vim.opt.wrap = true
