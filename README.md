@@ -11,6 +11,7 @@ A [LazyVim](https://github.com/LazyVim/LazyVim)-based Neovim config with a **Dua
 - **Claude diffs in the editor**: through [claudecode.nvim](https://github.com/coder/claudecode.nvim), Claude's edits open as diffs you accept or reject (run `/ide` inside Claude to connect).
 - **Git command center & diffs**: floating [lazygit](https://github.com/jesseduffield/lazygit) overlay via `snacks.nvim` (Catppuccin Mocha rounded theme, always-visible commit graph, direct `Esc` handling, edit in Neovim), [diffview.nvim](https://github.com/sindrets/diffview.nvim) for side-by-side diffs and file history, and inline Git highlighting and blame via gitsigns.
 - **File explorer**: VS Code-style left sidebar via [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) with `Files | Buffers | Git` tabs, visible dotfiles/gitignored files, `Ctrl-b` toggle, and auto-open on new file creation.
+- **Line wrap on**: long lines wrap in every buffer (LazyVim turns it off); toggle with `<leader>uw`.
 - **UI**: Catppuccin Mocha (transparent), rounded borders everywhere, custom lualine, bufferline, dashboard and which-key group for AI keys.
 
 ## Requirements
@@ -120,6 +121,10 @@ VS Code-style sidebar via [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-t
 | --- | --- | --- |
 | `Alt-h` | n, t | Go to the window on the left |
 | `Alt-l` | n, t | Go to the window on the right |
+| `Ctrl-Left` / `Ctrl-Right` | n | Move the editor/AI panel border left / right |
+| `Alt-Left` / `Alt-Right` | t | Move the editor/AI panel border left / right |
+
+The border moves the same way whichever window has focus. In terminal mode the keys are `Alt` so `Ctrl-Left`/`Ctrl-Right` still jump words inside Claude and agy. With no AI panel open, `Ctrl-Left`/`Ctrl-Right` keep LazyVim's resize of the focused window.
 
 ### Terminal
 
